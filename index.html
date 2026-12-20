@@ -98,18 +98,24 @@ to{transform:translateY(110vh) rotate(360deg);opacity:0}
 <p>Bu site de sana küçük bir hatıra olsun. Her açtığında seni ne kadar önemsediğimi hatırla.</p>
 </div>
 
+
 <div class="music">
-<h2>🎵 Bizim Şarkımız</h2>
-<p>Her Şeyim Oldun 💙</p>
-<audio controls>
+<h2>🎵 </h2>
+<p>Susma Anlatamam 💙</p>
+
+<audio id="musicPlayer" controls>
 <source src="sarki.mp3" type="audio/mpeg">
 </audio>
 </div>
 
-<div class="signature">İyi ki sen. 💙</div>
-</div>
-
 <script>
+const player = document.getElementById("musicPlayer");
+
+player.addEventListener("loadedmetadata", function() {
+    player.currentTime = 28;
+});
+</script>
+
 function checkPassword(){
 const p=document.getElementById("password").value;
 if(p==="12.16.26"){
