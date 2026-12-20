@@ -4,142 +4,269 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>İyi ki sen 💙</title>
+<title>Sana Özel 💙</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-background:#050d25;color:white;font-family:Arial,sans-serif;
-min-height:100vh;overflow-x:hidden
+* {
+  box-sizing: border-box;
 }
-#login{
-min-height:100vh;display:flex;align-items:center;
-justify-content:center;padding:20px
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050d25;
+  color: white;
+  font-family: Arial, sans-serif;
 }
-.panel{
-width:100%;max-width:400px;text-align:center;
-background:#0b1940;border:1px solid #315b9c;
-border-radius:25px;padding:35px 25px;
-box-shadow:0 0 35px #163d78
+
+#login {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
-.heart{font-size:70px;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{transform:scale(1.15)}}
-h1{color:#a9ceff;margin:18px 0}
-p{line-height:1.9;color:#dce8ff}
-input{
-width:100%;padding:15px;margin-top:25px;
-background:#07132e;border:1px solid #588bd2;
-border-radius:12px;color:white;text-align:center;font-size:18px
+
+.panel {
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 25px;
+  text-align: center;
+  background: #0b1940;
+  border: 1px solid #315b9c;
+  border-radius: 25px;
+  box-shadow: 0 0 35px #163d78;
 }
-button{
-width:100%;padding:15px;margin-top:15px;
-border:0;border-radius:12px;background:#244f91;
-color:white;font-size:17px;cursor:pointer
+
+.heart {
+  font-size: 65px;
+  animation: pulse 1.5s infinite;
 }
-button:hover{background:#386db6}
-#error{color:#ff9eae;margin-top:12px}
-#content{display:none;max-width:750px;margin:auto;padding:45px 18px}
-.header{text-align:center;margin-bottom:30px}
-.message{
-background:#0b1940;border:1px solid #244a80;
-border-radius:20px;padding:25px;line-height:2;
-box-shadow:0 0 25px #102b55
+
+@keyframes pulse {
+  50% { transform: scale(1.15); }
 }
-.message p{margin-bottom:22px}
-.music{
-margin-top:30px;background:#0b1940;
-border:1px solid #315b9c;border-radius:20px;
-padding:25px;text-align:center
+
+h1 {
+  color: #a9ceff;
 }
-.music h2{color:#a9ceff;margin-bottom:15px}
-audio{width:100%;margin-top:20px}
-.signature{text-align:center;margin:35px;color:#8dbaff}
-.floating{
-position:fixed;top:-30px;color:#77b5ff;
-animation:fall linear forwards;pointer-events:none
+
+p {
+  color: #dce8ff;
+  line-height: 1.9;
 }
-@keyframes fall{
-to{transform:translateY(110vh) rotate(360deg);opacity:0}
+
+input {
+  width: 100%;
+  padding: 16px;
+  margin-top: 20px;
+  background: #07132e;
+  border: 1px solid #588bd2;
+  border-radius: 12px;
+  color: white;
+  font-size: 18px;
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: #244f91;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+#error {
+  color: #ff9eae;
+  margin-top: 15px;
+}
+
+#content {
+  display: none;
+  max-width: 750px;
+  margin: auto;
+  padding: 35px 18px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.message, .music {
+  background: #0b1940;
+  border: 1px solid #315b9c;
+  border-radius: 20px;
+  padding: 25px;
+  line-height: 2;
+  box-shadow: 0 0 25px #102b55;
+}
+
+.message p {
+  margin-bottom: 20px;
+}
+
+.music {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.music h2 {
+  color: #a9ceff;
+}
+
+audio {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.signature {
+  text-align: center;
+  margin: 35px;
+  color: #8dbaff;
+}
+
+.floating {
+  position: fixed;
+  top: -30px;
+  color: #77b5ff;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <div id="login">
-<div class="panel">
-<div class="heart">💙</div>
-<h1>Sana özel...</h1>
-<p>Bu küçük dünyanın kapısını açmak için şifreyi gir. ♡</p>
-<input id="password" type="password" placeholder="Şifreyi gir...">
-<button onclick="checkPassword()">Kalbimi Aç 💙</button>
-<div id="error"></div>
-</div>
+  <div class="panel">
+    <div class="heart">💙</div>
+    <h1>Sana özel...</h1>
+    <p>Bu küçük dünyanın kapısını açmak için şifreyi gir. ♡</p>
+
+    <input
+      id="password"
+      type="password"
+      placeholder="Şifreyi gir..."
+    >
+
+    <button type="button" onclick="openPage()">
+      Kalbimi Aç 💙
+    </button>
+
+    <div id="error"></div>
+  </div>
 </div>
 
 <div id="content">
-<div class="header">
-<div class="heart">💙</div>
-<h1>İyi ki Sen</h1>
-<p>12.16.26 — Güzel bir başlangıç...</p>
-</div>
 
-<div class="message">
-<p>İyi ki seninle tanışmışız. İyi ki yollarımız kesişmiş, iyi ki hayatıma girmişsin. Bazen bir insanın hayatına girmesiyle her şeyin ne kadar güzelleşebileceğini seninle anladım.</p>
+  <div class="header">
+    <div class="heart">💙</div>
+    <h1>İyi ki Sen</h1>
+    <p>12.16.26 — Güzel bir başlangıç...</p>
+  </div>
 
-<p>Seninle konuşmak, günümün nasıl geçtiğini anlatmak, en saçma şeylere beraber gülmek bile benim için çok değerli. Bazen küçücük bir mesajın bile bütün günümü güzelleştirmeye yetiyor.</p>
+  <div class="message">
 
-<p>Belki sana her zaman anlatamıyorum ama benim için ne kadar özel olduğunu bilmeni istiyorum. Hayatımdaki yerin gerçekten çok farklı.</p>
+    <p>İyi ki seninle tanışmışız. İyi ki yollarımız kesişmiş, iyi ki hayatıma girmişsin. Bazen bir insanın hayatına girmesiyle her şeyin ne kadar güzelleşebileceğini seninle anladım.</p>
 
-<p>Birlikte daha çok anımız olsun, daha çok gülelim, daha çok konuşalım. Umarım ileride dönüp bu günlere baktığımızda yüzümüzde kocaman bir gülümseme olur.</p>
+    <p>Seninle konuşmak, günümün nasıl geçtiğini anlatmak, en saçma şeylere beraber gülmek bile benim için çok değerli. Bazen küçücük bir mesajın bile bütün günümü güzelleştirmeye yetiyor.</p>
 
-<p>Her şeyin için teşekkür ederim. Varlığın, güzel sözlerin ve bana hissettirdiklerin... Hepsi benim için çok kıymetli.</p>
+    <p>Belki sana her zaman anlatamıyorum ama benim için ne kadar özel olduğunu bilmeni istiyorum. Hayatımdaki yerin gerçekten çok farklı.</p>
 
-<p>Ne olursa olsun seni tanıdığıma hiç pişman olmayacağım. İyi ki varsın, iyi ki benim hayatımdasın. 💙</p>
+    <p>Birlikte daha çok anımız olsun, daha çok gülelim, daha çok konuşalım. Umarım ileride dönüp bu günlere baktığımızda yüzümüzde kocaman bir gülümseme olur.</p>
 
-<p>Bu site de sana küçük bir hatıra olsun. Her açtığında seni ne kadar önemsediğimi hatırla.</p>
-</div>
+    <p>Her şeyin için teşekkür ederim. Varlığın, güzel sözlerin ve bana hissettirdiklerin benim için çok kıymetli.</p>
 
+    <p>Ne olursa olsun seni tanıdığıma hiç pişman olmayacağım. İyi ki varsın, iyi ki hayatımdasın. 💙</p>
 
-<div class="music">
-<h2>🎵 </h2>
-<p>Susma Anlatamam 💙</p>
+    <p>Bu site de sana küçük bir hatıra olsun. Her açtığında seni ne kadar önemsediğimi hatırla.</p>
 
-<audio id="musicPlayer" controls>
-<source src="sarki.mp3" type="audio/mpeg">
-</audio>
+  </div>
+
+  <div class="music">
+    <h2>🎵 Sana Bir Şarkı Seçtim</h2>
+    <p>Susma Anlatamam 💙</p>
+
+    <audio controls>
+      <source src="sarki.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="signature">
+    İyi ki sen. 💙
+  </div>
+
 </div>
 
 <script>
-const player = document.getElementById("musicPlayer");
+function openPage() {
 
-player.addEventListener("loadedmetadata", function() {
-    player.currentTime = 28;
+  var password = document.getElementById("password").value.trim();
+
+  if (password === "12.16.26") {
+
+    document.getElementById("login").style.display = "none";
+
+    document.getElementById("content").style.display = "block";
+
+    document.getElementById("error").innerHTML = "";
+
+    window.scrollTo(0, 0);
+
+    startHearts();
+
+  } else {
+
+    document.getElementById("error").innerHTML =
+      "Şifre yanlış, tekrar dene 💙";
+
+  }
+}
+
+document.getElementById("password").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    openPage();
+  }
 });
+
+var heartsStarted = false;
+
+function startHearts() {
+
+  if (heartsStarted) return;
+  heartsStarted = true;
+
+  setInterval(function() {
+
+    var heart = document.createElement("div");
+
+    heart.className = "floating";
+    heart.innerHTML = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+      heart.remove();
+    }, 11000);
+
+  }, 500);
+}
 </script>
 
-function checkPassword(){
-const p=document.getElementById("password").value;
-if(p==="12.16.26"){
-document.getElementById("login").style.display="none";
-document.getElementById("content").style.display="block";
-window.scrollTo(0,0);
-}else{
-document.getElementById("error").innerText="Şifre yanlış, tekrar dene 💙";
-}
-}
-document.getElementById("password").addEventListener("keydown",e=>{
-if(e.key==="Enter")checkPassword();
-});
-
-setInterval(()=>{
-const h=document.createElement("div");
-h.className="floating";
-h.innerText="♥";
-h.style.left=Math.random()*100+"vw";
-h.style.fontSize=(12+Math.random()*20)+"px";
-h.style.animationDuration=(5+Math.random()*6)+"s";
-document.body.appendChild(h);
-setTimeout(()=>h.remove(),11000);
-},500);
-</script>
 </body>
 </html>
