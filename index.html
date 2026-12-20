@@ -3,20 +3,21 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sana Özel 💙</title>
 
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
   background: #050d25;
   color: white;
   font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
 
 #login {
@@ -30,11 +31,11 @@ body {
 .panel {
   width: 100%;
   max-width: 400px;
-  padding: 35px 25px;
-  text-align: center;
   background: #0b1940;
   border: 1px solid #315b9c;
   border-radius: 25px;
+  padding: 35px 25px;
+  text-align: center;
   box-shadow: 0 0 35px #163d78;
 }
 
@@ -49,6 +50,7 @@ body {
 
 h1 {
   color: #a9ceff;
+  margin: 18px 0;
 }
 
 p {
@@ -59,13 +61,14 @@ p {
 input {
   width: 100%;
   padding: 16px;
-  margin-top: 20px;
+  margin-top: 25px;
   background: #07132e;
   border: 1px solid #588bd2;
   border-radius: 12px;
   color: white;
   font-size: 18px;
   text-align: center;
+  outline: none;
 }
 
 button {
@@ -102,7 +105,6 @@ button {
   border: 1px solid #315b9c;
   border-radius: 20px;
   padding: 25px;
-  line-height: 2;
   box-shadow: 0 0 25px #102b55;
 }
 
@@ -111,12 +113,13 @@ button {
 }
 
 .music {
-  margin-top: 25px;
   text-align: center;
+  margin-top: 25px;
 }
 
 .music h2 {
   color: #a9ceff;
+  margin-bottom: 15px;
 }
 
 audio {
@@ -149,25 +152,34 @@ audio {
 
 <body>
 
+<!-- ŞİFRE EKRANI -->
+
 <div id="login">
   <div class="panel">
+
     <div class="heart">💙</div>
+
     <h1>Sana özel...</h1>
+
     <p>Bu küçük dünyanın kapısını açmak için şifreyi gir. ♡</p>
 
     <input
-      id="password"
       type="password"
+      id="password"
       placeholder="Şifreyi gir..."
+      autocomplete="off"
     >
 
-    <button type="button" onclick="openPage()">
+    <button type="button" id="openButton">
       Kalbimi Aç 💙
     </button>
 
     <div id="error"></div>
+
   </div>
 </div>
+
+<!-- ANA SAYFA -->
 
 <div id="content">
 
@@ -211,61 +223,69 @@ audio {
 </div>
 
 <script>
-function openPage() {
+(function () {
 
-  var password = document.getElementById("password").value.trim();
+  const login = document.getElementById("login");
+  const content = document.getElementById("content");
+  const password = document.getElementById("password");
+  const error = document.getElementById("error");
+  const button = document.getElementById("openButton");
 
-  if (password === "12.16.26") {
+  function openPage() {
 
-    document.getElementById("login").style.display = "none";
+    if (password.value.trim() === "12.16.26") {
 
-    document.getElementById("content").style.display = "block";
+      login.style.display = "none";
+      content.style.display = "block";
 
-    document.getElementById("error").innerHTML = "";
+      window.scrollTo(0, 0);
 
-    window.scrollTo(0, 0);
+      startHearts();
 
-    startHearts();
+    } else {
 
-  } else {
+      error.textContent = "Şifre yanlış, tekrar dene 💙";
+      password.value = "";
+      password.focus();
 
-    document.getElementById("error").innerHTML =
-      "Şifre yanlış, tekrar dene 💙";
-
+    }
   }
-}
 
-document.getElementById("password").addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    openPage();
+  button.addEventListener("click", openPage);
+
+  password.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      openPage();
+    }
+  });
+
+  let started = false;
+
+  function startHearts() {
+
+    if (started) return;
+    started = true;
+
+    setInterval(function() {
+
+      const heart = document.createElement("div");
+
+      heart.className = "floating";
+      heart.textContent = "♥";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (12 + Math.random() * 20) + "px";
+      heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(function() {
+        heart.remove();
+      }, 11000);
+
+    }, 700);
   }
-});
 
-var heartsStarted = false;
-
-function startHearts() {
-
-  if (heartsStarted) return;
-  heartsStarted = true;
-
-  setInterval(function() {
-
-    var heart = document.createElement("div");
-
-    heart.className = "floating";
-    heart.innerHTML = "♥";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (12 + Math.random() * 20) + "px";
-    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(function() {
-      heart.remove();
-    }, 11000);
-
-  }, 500);
-}
+})();
 </script>
 
 </body>
